@@ -7,6 +7,9 @@ public:
 
     virtual tsl::elm::Element* createUI() override {
         auto customDrawer = new tsl::elm::CustomDrawer([](tsl::gfx::Renderer *renderer, s32 x, s32 y, s32 w, s32 h) {
+            // Limpia el fondo con transparente puro para que el centro se vea 100% nitido
+            renderer->clearScreen();
+
             tsl::Color black = { 0x0, 0x0, 0x0, 0xF };
             // Borde superior (41 px)
             renderer->drawRect(0, 0, 1280, 41, black);
