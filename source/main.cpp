@@ -7,7 +7,6 @@ public:
 
     virtual tsl::elm::Element* createUI() override {
         auto customDrawer = new tsl::elm::CustomDrawer([](tsl::gfx::Renderer *renderer, s32 x, s32 y, s32 w, s32 h) {
-            // Limpia el fondo con transparente puro para que el centro se vea 100% nitido
             renderer->clearScreen();
 
             tsl::Color black = { 0x0, 0x0, 0x0, 0xF };
@@ -39,6 +38,8 @@ public:
     virtual void initServices() override {
         tsl::cfg::FramebufferWidth = 1280;
         tsl::cfg::FramebufferHeight = 720;
+        tsl::cfg::LayerWidth = 1280;
+        tsl::cfg::LayerHeight = 720;
         tsl::hlp::requestForeground(false);
     }
     virtual void exitServices() override {}
