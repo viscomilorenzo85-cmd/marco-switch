@@ -6,16 +6,20 @@ public:
     FrameOverlay() {}
 
     virtual tsl::elm::Element* createUI() override {
-        auto frame = new tsl::elm::OverlayFrame("", "");
         auto customDrawer = new tsl::elm::CustomDrawer([](tsl::gfx::Renderer *renderer, s32 x, s32 y, s32 w, s32 h) {
             tsl::Color black = { 0x0, 0x0, 0x0, 0xF };
+            // Borde superior (41 px)
             renderer->drawRect(0, 0, 1280, 41, black);
+            // Borde inferior (41 px)
             renderer->drawRect(0, 679, 1280, 41, black);
+            // Borde izquierdo (73 px)
             renderer->drawRect(0, 41, 73, 638, black);
+            // Borde derecho (73 px)
             renderer->drawRect(1207, 41, 73, 638, black);
         });
-        frame->setContent(customDrawer);
-        return frame;
+
+        customDrawer->setBoundaries(0, 0, 1280, 720);
+        return customDrawer;
     }
 
     virtual bool handleInput(u64 keysDown, u64 keysHeld, const HidTouchState &touchPos, HidAnalogStickState joyStickPosLeft, HidAnalogStickState joyStickPosRight) override {
@@ -29,7 +33,11 @@ public:
 
 class SwitchOgOverlay : public tsl::Overlay {
 public:
-    virtual void initServices() override { tsl::hlp::requestForeground(false); }
+    virtual void initServices() override {
+        tsl::cfg::FramebufferWidth = 1280;
+        tsl::cfg::FramebufferHeight = 720;
+        tsl::hlp::requestForeground(false);
+    }
     virtual void exitServices() override {}
     virtual std::unique_ptr<tsl::Gui> loadInitialGui() override {
         return initially<FrameOverlay>();
