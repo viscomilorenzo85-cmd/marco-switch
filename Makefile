@@ -1,5 +1,5 @@
 ifeq ($(strip $(DEVKITPRO)),)
-$(error "Please set DEVKITPRO in your environment. export DEVKITPRO=<path to>/devkitPro")
+$(error "Please set DEVKITPRO in your environment")
 endif
 
 TOPDIR ?= $(CURDIR)
@@ -10,22 +10,24 @@ BUILD       := build
 SOURCES     := source
 INCLUDES    := include libs/libtesla/include
 ARCH        := -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE
-CFLAGS      := -g -Wall -O2 -ffunction-sections $(ARCH) $(DEFINES) -D__SWITCH__
+CFLAGS      := -g -Wall -O2 -ffunction-sections $(ARCH) -D__SWITCH__
 CXXFLAGS    := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++17
-LDFLAGS     := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
+LDFLAGS     := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH)
 LIBS        := -lnx
 
 export OUTPUT   := $(TOPDIR)/$(TARGET)
 export VPATH    := $(foreach dir,$(SOURCES),$(TOPDIR)/$(dir))
 export DEPSDIR  := $(TOPDIR)/$(BUILD)
 
-CFILES      := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
 CPPFILES    := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.cpp)))
-export OFILES   := $(CPPFILES:.cpp=.o) $(CFILES:.c=.o)
+export OFILES   := $(CPPFILES:.cpp=.o)
 export INCLUDE  := $(foreach dir,$(INCLUDES),-I$(TOPDIR)/$(dir)) -I$(LIBNX)/include -I$(PORTLIBS)/include
 
 .PHONY: all clean
-all: $(OUTPUT).ovl
+all: $(BUILD) $(OUTPUT).ovl
+
+$(BUILD):
+	mkdir -p $@
 
 $(OUTPUT).ovl: $(OUTPUT).elf
 	nacptool --create "$(TARGET)" "Custom" "1.0.0" $(OUTPUT).nacp
