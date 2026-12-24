@@ -36,10 +36,6 @@ public:
 class SwitchOgOverlay : public tsl::Overlay {
 public:
     virtual void initServices() override {
-        tsl::cfg::FramebufferWidth = 1280;
-        tsl::cfg::FramebufferHeight = 720;
-        tsl::cfg::LayerWidth = 1280;
-        tsl::cfg::LayerHeight = 720;
         tsl::hlp::requestForeground(false);
     }
     virtual void exitServices() override {}
@@ -49,5 +45,11 @@ public:
 };
 
 int main(int argc, char **argv) {
+    // Establecer pantalla completa ANTES de iniciar el bucle de Tesla/Ultrahand
+    tsl::cfg::FramebufferWidth = 1280;
+    tsl::cfg::FramebufferHeight = 720;
+    tsl::cfg::LayerWidth = 1280;
+    tsl::cfg::LayerHeight = 720;
+    
     return tsl::loop<SwitchOgOverlay>(argc, argv);
 }
